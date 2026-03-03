@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+package.json
+bun.lock
+
+# Secrets — NEVER commit these
+.env
+.env.*
+.env.local
+*.pem
+*.key
+*.secret
+opencode.secret.json
+
+# OpenCode local state
+.opencode/history/
+.opencode/cache/
+
+# OS files
+.DS_Store
+Thumbs.db

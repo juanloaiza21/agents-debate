@@ -1,0 +1,71 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "agent": {
+    "plan-debate": {
+      "description": "Planning with multi-model adversarial debate. Use instead of Plan when you want multiple AI models to stress-test your implementation plan before building.",
+      "mode": "primary",
+      "temperature": 0.2,
+      "prompt": "{file:./.opencode/prompts/plan-debate.txt}",
+      "permission": {
+        "edit": "deny",
+        "bash": {
+          "*": "deny",
+          "cat *": "allow",
+          "ls *": "allow",
+          "find *": "allow",
+          "grep *": "allow",
+          "git log*": "allow",
+          "git diff*": "allow",
+          "git show*": "allow"
+        },
+        "task": {
+          "*": "allow",
+          "skeptic-reviewer": "allow",
+          "architect-reviewer": "allow",
+          "pragmatist-reviewer": "allow"
+        }
+      },
+      "color": "#8B5CF6"
+    },
+
+    "skeptic-reviewer": {
+      "description": "Security & edge-case adversarial reviewer. Finds everything that could go wrong.",
+      "mode": "subagent",
+      "model": "google/gemini-3-pro-preview",
+      "temperature": 0.3,
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false
+      },
+      "color": "#EF4444"
+    },
+
+    "architect-reviewer": {
+      "description": "Architecture & design adversarial reviewer. Evaluates design quality and suggests alternatives.",
+      "mode": "subagent",
+      "model": "anthropic/claude-opus-4-6",
+      "temperature": 0.3,
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false
+      },
+      "color": "#3B82F6"
+    },
+
+    "pragmatist-reviewer": {
+      "description": "Feasibility & completeness adversarial reviewer. Checks if the plan will actually work.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "temperature": 0.3,
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false
+      },
+      "color": "#10B981"
+    }
+  }
+}
